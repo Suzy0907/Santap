@@ -1,0 +1,101 @@
+### TEST 1 - ID MENU TIDAK DITEMUKAN
+
+POST http://localhost:3000/api/orders
+Content-Type: application/json
+
+{
+  "name": "Testing",
+  "phone": "081234567890",
+  "address": "Surabaya",
+  "pay": "Transfer",
+  "items": [
+    {
+      "id": 999,
+      "quantity": 1
+    }
+  ]
+}
+
+### TEST 2 - QUANTITY NOL
+
+POST http://localhost:3000/api/orders
+Content-Type: application/json
+
+{
+  "name": "Testing",
+  "phone": "081234567890",
+  "address": "Surabaya",
+  "pay": "Transfer",
+  "items": [
+    {
+      "id": 1,
+      "quantity": 0
+    }
+  ]
+}
+
+### TEST 3 - QUANTITY NEGATIF
+
+POST http://localhost:3000/api/orders
+Content-Type: application/json
+
+{
+  "name": "Testing",
+  "phone": "081234567890",
+  "address": "Surabaya",
+  "pay": "Transfer",
+  "items": [
+    {
+      "id": 1,
+      "quantity": -2
+    }
+  ]
+}
+
+### TEST 4 - NAMA PELANGGAN KOSONG
+
+POST http://localhost:3000/api/orders
+Content-Type: application/json
+
+{
+  "name": "",
+  "phone": "081234567890",
+  "address": "Surabaya",
+  "pay": "Transfer",
+  "items": [
+    {
+      "id": 1,
+      "quantity": 1
+    }
+  ]
+}
+
+### TEST 5 - GET SEMUA MENU
+
+GET http://localhost:3000/api/menu
+
+### TEST 6 - GET MENU BERDASARKAN ID
+
+GET http://localhost:3000/api/menu/1
+
+### TEST 7 - GET MENU TIDAK DITEMUKAN
+
+GET http://localhost:3000/api/menu/999
+
+### TEST 8 - POST PESANAN VALID
+
+POST http://localhost:3000/api/orders
+Content-Type: application/json
+
+{
+  "name": "Testing Berhasil",
+  "phone": "081234567890",
+  "address": "Surabaya",
+  "pay": "Transfer",
+  "items": [
+    {
+      "id": 1,
+      "quantity": 2
+    }
+  ]
+}
