@@ -1,13 +1,7 @@
 const mysql = require("mysql2/promise");
 
-const db = mysql.createPool({
-  host: "localhost",
-  user: "root",
-  password: "",
-  database: "santap_online",
-  waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0,
-});
+const db = mysql.createPool(
+  process.env.MYSQL_PUBLIC_URL
+);
 
 module.exports = db;
